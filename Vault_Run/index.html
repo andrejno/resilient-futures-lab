@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101322">
+  <meta name="description" content="Run the rooftops, gather evidence and crack four financial cases in Vault Run, a free browser arcade game for the EUonAIR financial resilience project.">
+  <title>Vault Run · Resilience Arcade</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cases.js"></script>
+  <script defer src="arcade-art.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="wordmark"><img width="38" height="38" src="assets/mark.png" alt=""><span>RESILIENCE <b>ARCADE</b></span></div>
+      <div class="tools">
+        <button class="tool help-tool" id="help" type="button"><span class="help-symbol" aria-hidden="true">?</span><span>How to play</span></button>
+        <button class="tool sound-tool" id="sound" type="button" aria-label="Turn sound on" aria-pressed="false"><span class="audio-icon" aria-hidden="true"></span><span class="sound-text">Sound off</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="play-layout">
+      <section class="cabinet" aria-label="Vault Run arcade cabinet">
+        <div class="screen" id="screen">
+          <div id="cover" class="cover">
+            <div class="cover-copy">
+              <div class="genre"><i aria-hidden="true"></i> Maze chase</div>
+              <h1><span>Vault</span><strong>Run</strong></h1>
+              <p>Outrun the bots. Gather the clues.<br>Crack four financial cases.</p>
+              <button class="play-button" type="button" id="start"><i class="triangle" aria-hidden="true"></i><span>Start game</span><kbd aria-hidden="true">↵</kbd></button>
+            </div>
+          </div>
+          <div id="playfield" hidden>
+            <canvas id="board" width="368" height="208" tabindex="0" aria-label="Maze. Move with arrow keys or W A S D. Collect three intel chips and reach the vault.">Use Case practice in How to play for a text version of all four missions.</canvas>
+            <div class="level-toast" id="level-toast" aria-hidden="true" hidden></div>
+          </div>
+        </div>
+        <div class="hud" aria-label="Scoreboard">
+          <div class="stat"><canvas data-sprite="coin" width="28" height="28" aria-hidden="true"></canvas><div><span class="stat-label">Score</span><strong id="score">0000</strong></div></div>
+          <div class="stat"><canvas data-sprite="heart" width="28" height="28" aria-hidden="true"></canvas><div><span class="stat-label">Hearts</span><strong id="hearts">3 / 3</strong></div></div>
+          <div class="stat"><canvas data-sprite="chip" width="28" height="28" aria-hidden="true"></canvas><div><span class="stat-label">Intel</span><strong id="intel-count">0 / 3</strong></div></div>
+          <div class="stat"><canvas data-sprite="trophy" width="28" height="28" aria-hidden="true"></canvas><div><span class="stat-label">Best score</span><strong id="best">0000</strong></div></div>
+        </div>
+        <div class="cab-controls">
+          <div class="key-hint"><span class="key-group" aria-hidden="true"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span><span>or <b>WASD</b> to move</span></div>
+          <span class="touch-hint">Swipe the maze or tap a direction</span>
+          <div class="control-actions"><button id="notebook" class="minor-control" hidden>Clue log</button><span id="pause-hint"><kbd>P</kbd> Pause</span><button id="pause" class="minor-control" hidden><span aria-hidden="true">Ⅱ</span> Pause</button></div>
+        </div>
+        <div id="touch-controls" class="touch-controls" hidden role="group" aria-label="Move through the maze">
+          <button data-dir="left" aria-label="Move left">←</button><button data-dir="up" aria-label="Move up">↑</button><button data-dir="down" aria-label="Move down">↓</button><button data-dir="right" aria-label="Move right">→</button>
+        </div>
+      </section>
+
+      <aside class="missions" aria-labelledby="missions-title">
+        <div class="side-heading"><div class="section-kicker"><i class="aqua-line" aria-hidden="true"></i> Campaign</div>
+          <div class="side-title"><h2 id="missions-title">Mission map</h2><span class="fraction" id="cleared" aria-label="0 of 4 vaults cleared">0 / 4</span></div>
+        </div>
+        <ol class="mission-list" id="missions"></ol>
+        <div class="brief">
+          <div class="section-kicker"><span class="crosshair" aria-hidden="true"></span><span id="brief-label">First objective</span></div>
+          <p id="objective">Make your café pay last until Friday.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-heading"><h2 id="guide-title">Field guide</h2><span aria-hidden="true"></span></div>
+      <div class="guide-grid">
+        <div class="guide-item"><div class="token purple"><canvas width="36" height="36" data-sprite="chip" aria-hidden="true"></canvas></div><div><h3>Intel chip</h3><p>Collect three clues per vault.</p></div></div>
+        <div class="guide-item"><div class="token gold"><canvas width="36" height="36" data-sprite="coin" aria-hidden="true"></canvas></div><div><h3>Credit</h3><p>Worth 10 bonus points.</p></div></div>
+        <div class="guide-item"><div class="token mint"><canvas width="36" height="36" data-sprite="shield" aria-hidden="true"></canvas></div><div><h3>Shield</h3><p>Absorbs one bot hit.</p></div></div>
+        <div class="guide-item"><div class="token red"><canvas width="36" height="36" data-sprite="bot" aria-hidden="true"></canvas></div><div><h3>Patrol bot</h3><p>A collision costs one heart.</p></div></div>
+      </div>
+    </section>
+    <footer><span><b>EUonAIR</b><i aria-hidden="true"></i>Resilient Futures Lab</span><span>Financial resilience &amp; AI literacy</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-body"><h2 id="modal-title" tabindex="-1">Game menu</h2></div></dialog>
+  <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">Turn on JavaScript to play Vault Run.</p></noscript>
+</body>
+</html>
