@@ -23,7 +23,7 @@ Official GitHub instructions, checked 7 October 2026:
 - Responsive layouts, keyboard controls, reduced-motion support, chart tables, and select-menu alternatives to drag-and-drop.
 
 ## Vault Run educational game
-[Play Vault Run](https://andrejno.github.io/resilient-futures-lab/Vault%20Run/index.html) — Dodge bots, collect clues and solve four cases about budgeting, scams and AI impersonation.
+[Play Vault Run](https://andrejno.github.io/resilient-futures-lab/Vault_Run/index.html) — Dodge bots, collect clues and solve four cases about budgeting, scams and AI impersonation.
 
 ## Curriculum booklets
 
