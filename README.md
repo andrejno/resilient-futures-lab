@@ -22,6 +22,9 @@ Official GitHub instructions, checked 7 October 2026:
 - **Learning passport:** completion records saved on the current browser, with a downloadable text record and a clear-progress control.
 - Responsive layouts, keyboard controls, reduced-motion support, chart tables, and select-menu alternatives to drag-and-drop.
 
+## Vault Run educational game
+[Play Vault Run](https://andrejno.github.io/resilient-futures-lab/Vault%20Run/index.html) — Dodge bots, collect clues and solve four cases about budgeting, scams and AI impersonation.
+
 ## Curriculum booklets
 
 Four illustrated booklets for learners aged 15–18 and 18–24, with simple explanations, practical examples and case studies for independent learning or guided workshops:
